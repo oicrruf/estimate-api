@@ -102,7 +102,7 @@ separate AT-237 local discovery bridge below is not mounted on this route.
 | [Synthetic guided BOM (AT-232)](demo/guided_bom/README.md) | Separate loopback server at `127.0.0.1:8002` with a read-only, fixed-scenario GET; local ADK and Relate, no model call or installation advice. |
 | [Private Luna CLI (AT-211)](demo/guided_bom/PRIVATE_AI.md) | Optional bounded structured extraction over synthetic text; requires an authorized private OpenAI key and exposes no HTTP endpoint. |
 | [AT-208 SQL migration and evidence](docs/evidence/at-208.md) | Domain schema and RLS tested with disposable local PostgreSQL and an official Supabase PostgreSQL image. The migration has not been applied to a hosted project; AT-209's authenticated project reads are a local candidate. |
-| [AT-279 isolated demo package](ci/at-279/README.md) | The portable package remains a local fallback. The separate [Git-based candidate](ci/at-279/coolify-git-setup.md) at repository commit `daea2b50efc1b3658ddabcbc1872100e14c62b1a` was exercised on the owner's VPS with pinned API `dac8c64c314bb362c6254825c65640ba732ca168` and app `1b95205596f50d38ba60254319bb12584bde3a5a`. HTTPS, five synthetic evaluations, and `/demo/review` passed; same-volume reopening on that VPS and owner acceptance remain pending. This is an owner trial, not an approved judge build or link. |
+| [AT-279 isolated demo package](ci/at-279/README.md) | The portable package remains a local fallback. A separate [pinned Git candidate](ci/at-279/coolify-git-setup.md) was exercised in an isolated owner VPS trial. The linked guides record exact source revisions, synthetic checks, and remaining volume and acceptance gates. This is not an approved judge build or link. |
 
 ## Local checks
 
