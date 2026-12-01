@@ -1,16 +1,19 @@
 # AT-279: Git-based Coolify candidate handoff
 
-**Status:** review candidate only. No Coolify resource, VPS deployment, hosted route,
-TLS certificate, or access policy has been verified by this PR. The project/environment
-name supplied for a possible handoff is `estimate-agent → production`; it is a name,
-not evidence that anything is running there.
+**Status:** this guide records the pre-deployment review candidate. The later
+repository commit `daea2b50efc1b3658ddabcbc1872100e14c62b1a` was used for
+an isolated owner VPS trial. External HTTPS and Chrome checks verified five fixed
+synthetic evaluations and `/demo/review`; same-volume reopening on the VPS and
+owner acceptance remain pending. The owner trial is not an approved judge build
+or link. The project/environment name below is an intended target, not proof of
+production readiness.
 
 ## Identify the three artifacts
 
 | Artifact | Exact identity | What was tested |
 | --- | --- | --- |
 | Portable local package | API `dac8c64c314bb362c6254825c65640ba732ca168`, web `1b95205596f50d38ba60254319bb12584bde3a5a`; [package manifest](package/MANIFEST.sha256) and [archive digest](ARCHIVE-SHA256.txt) | Disposable loopback Compose, five technical cases, static `/demo/review` screen, synthetic store reopen, and browser interactions. It is not a Git-based Coolify resource. |
-| Refreshed Git candidate | The reviewed full SHA of this PR's head, with [`coolify-compose.yaml`](coolify-compose.yaml), API `dac8c64c314bb362c6254825c65640ba732ca168`, and web `1b95205596f50d38ba60254319bb12584bde3a5a` | CI builds the Git-fetched sources and tests the internal web origin without a host port. A temporary **CI-only** overlay binds web to `127.0.0.1:8080` for the same-origin browser test; it is not part of the deployment Compose. |
+| Refreshed Git candidate | Repository commit `daea2b50efc1b3658ddabcbc1872100e14c62b1a`, with [`coolify-compose.yaml`](coolify-compose.yaml), API `dac8c64c314bb362c6254825c65640ba732ca168`, and web `1b95205596f50d38ba60254319bb12584bde3a5a` | CI built the Git-fetched sources and tested the internal web origin without a host port. A temporary **CI-only** overlay bound web to `127.0.0.1:8080` for the same-origin browser test; it is not part of the deployment Compose. The later owner VPS trial exercised HTTPS and the fixed scenarios. |
 | Immutable fallback | Repository commit `46e97c160963bf094f04d3d9eb4319b61c435441`, API `dac8c64c314bb362c6254825c65640ba732ca168`, web `d8a6d359bf909872ebfe48d52dfe5d8980c2c68b` | The previously validated Git Compose candidate. This ref remains unchanged. Its old web source does not contain the refreshed review screen. |
 
 The candidate Dockerfiles fetch public **exact commit SHAs** and verify `FETCH_HEAD`.
@@ -28,19 +31,18 @@ python3 verify_coolify_git.py
 docker compose -f coolify-compose.yaml down -v --remove-orphans
 ```
 
-This default Compose publishes no host port. The PR's CI workflow creates a
+This default Compose publishes no host port. The candidate's CI workflow created a
 temporary loopback overlay for browser testing and removes the disposable stack.
 
-## Proposed owner handoff, after approval
+## Historical owner handoff procedure
 
 1. In the intended `estimate-agent → production` project/environment, create a
    **Public Repository Application** from `https://github.com/oicrruf/estimate-api.git`
    with the **Docker Compose** build strategy. Do not use **Docker Compose Empty**:
    that mode lacks the Git checkout needed by the Dockerfiles and local `COPY`
    instructions. Do not enable automatic deployment or previews.
-2. Select this PR's reviewed **full head SHA**, not a moving branch, if validating
-   before integration. After integration, select and verify the resulting full
-   `develop` commit SHA. Use Base Directory `/ci/at-279` and Docker Compose Location
+2. Select the reviewed **full commit SHA** `daea2b50efc1b3658ddabcbc1872100e14c62b1a`,
+   not a moving branch. Use Base Directory `/ci/at-279` and Docker Compose Location
    `/coolify-compose.yaml` relative to that directory. Confirm the selected file
    contains the two source pins in the table. If the installed UI cannot pin a
    commit, stop and resolve that control before deployment. The proposed UI or API
@@ -57,7 +59,8 @@ temporary loopback overlay for browser testing and removes the disposable stack.
    health without disclosing logs or data. Through the approved HTTPS demo route,
    test `/demo`, the five technical cases, and `/demo/review` with its eight,
    missing-measurement, and changed-ten synthetic cases. Verify API and seed have no
-   direct public route. This PR does **not** perform these hosted checks.
+   direct public route. These steps were written before the owner trial; they
+   remain a checklist for any later release, not a record of its execution.
 
 For rollback, retain the last approved release and its volume identity in the
 owner's change record. If the refreshed candidate fails, the owner can select the
