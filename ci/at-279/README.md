@@ -1,6 +1,6 @@
 # AT-279: local validation of private demo candidates
 
-This workflow builds and tests two **candidates**, without deploying either. The portable
+This workflow builds and tests two **candidates**; it does not deploy them. The portable
 package pins the internal API source to `dac8c64c314bb362c6254825c65640ba732ca168`
 and refreshes only the web source to the clean `estimate-app` `develop` commit
 `1b95205596f50d38ba60254319bb12584bde3a5a`. The package manifest and
@@ -32,7 +32,8 @@ proposed, and pending synthetic lines for eight cameras, missing measurements,
 and a change to ten. It does not approve, persist, price, or submit a project.
 The browser check needs ChromeDriver and Chrome/Chromium; CI supplies them.
 
-The Git-based candidate in this PR uses the same pinned API and refreshed web
+The Git-based candidate at commit `daea2b50efc1b3658ddabcbc1872100e14c62b1a`
+uses the same pinned API and refreshed web
 source through [`coolify-compose.yaml`](coolify-compose.yaml). Its deployable
 Compose has **no host ports**. CI adds a temporary loopback-only overlay, outside
 the deployable Compose, to exercise `/demo/review` and the five technical cases
@@ -45,10 +46,14 @@ The immutable Git-based fallback remains at API commit
 `d8a6d359bf909872ebfe48d52dfe5d8980c2c68b`, and repository Compose
 commit `46e97c160963bf094f04d3d9eb4319b61c435441`. That **repository ref** is
 unchanged; it retains the older web pin and is the explicit rollback source.
-The Dockerfile in this PR's new commit pins the refreshed web source. The
+The Dockerfile in that candidate commit pins the refreshed web source. The
 portable package, refreshed Git candidate, and fallback have distinct identities.
 
-No VPS or Coolify deployment has been performed. Before any private deployment,
-its owner must inspect the actual generated Compose, access control, TLS, volume,
-and proxy configuration. The workflow only verifies disposable local containers;
-it does not prove the behavior of a particular hosting panel or public route.
+The portable package in this guide remains a local fallback. Separately, the
+Git-based candidate at repository commit
+`daea2b50efc1b3658ddabcbc1872100e14c62b1a` was deployed for an isolated
+owner VPS trial. External HTTPS and Chrome checks covered five fixed synthetic
+evaluations and `/demo/review`. The CI workflow in this repository still verifies
+only disposable containers; its result alone does not prove a hosted route.
+Reopening the same Relate volume on that VPS and the owner's acceptance are
+pending. The temporary owner trial is not an approved judge build or link.
